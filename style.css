@@ -8,20 +8,20 @@
 }
 
 :root {
-  --bg:      #080c10;
-  --bg2:     #0d1117;
-  --bg3:     #131920;
-  --border:  rgba(43, 7, 7, 0.07);
-  --border2: rgba(255, 255, 255, 0.13);
-  --text:    #e8edf3;
-  --muted:   #6b7a8d;
-  --accent:  #00e5a0;
-  --accent2: #00aaff;
-  --accent3: #7f6aff;
+  --bg:      #f3f0e8;
+  --bg2:     #ebe6da;
+  --bg3:     #ded7c8;
+  --border:  rgba(31, 29, 24, 0.13);
+  --border2: rgba(31, 29, 24, 0.28);
+  --text:    #211f1a;
+  --muted:   #68645b;
+  --accent:  #a44f3d;
+  --accent2: #5f7161;
+  --accent3: #8d7e66;
 
-  --font-display: 'Syne', sans-serif;
-  --font-body:    'Inter', sans-serif;
-  --font-mono:    'DM Mono', monospace;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body:    'Manrope', sans-serif;
+  --font-mono:    'Manrope', sans-serif;
 
   --transition: 0.25s ease;
   --radius: 6px;
@@ -38,7 +38,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   overflow-x: hidden;
-  cursor: none; /* custom cursor */
+  cursor: auto;
 }
 
 /* ============================================================
@@ -60,15 +60,7 @@ body {
    GRID BACKGROUND
    ============================================================ */
 body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(0, 229, 160, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 229, 160, 0.025) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-  z-index: 0;
+  content: none;
 }
 
 /* ============================================================
@@ -83,7 +75,7 @@ nav {
   align-items: center;
   padding: 1.25rem 3rem;
   border-bottom: 1px solid var(--border);
-  background: rgba(8, 12, 16, 0.85);
+  background: rgba(243, 240, 232, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: padding var(--transition), box-shadow var(--transition);
@@ -95,11 +87,10 @@ nav.scrolled {
 }
 
 .nav-logo {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--accent);
-  letter-spacing: 0.05em;
-  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
 }
 
 .nav-links {
@@ -109,12 +100,11 @@ nav.scrolled {
 }
 
 .nav-links a {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.78rem;
   color: var(--muted);
   text-decoration: none;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   position: relative;
   transition: color var(--transition);
   cursor: pointer;
@@ -184,11 +174,11 @@ section {
 }
 
 .section-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.72rem;
   color: var(--accent);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-transform: none;
   margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
@@ -204,21 +194,21 @@ section {
 
 h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.02;
   margin-bottom: 1.25rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 /* ============================================================
    BUTTONS
    ============================================================ */
 .btn {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   padding: 0.75rem 1.75rem;
   border-radius: var(--radius);
   text-decoration: none;
@@ -230,13 +220,13 @@ h2 {
 
 .btn-primary {
   background: var(--accent);
-  color: #030a06;
-  font-weight: 500;
+  color: #fffaf2;
+  font-weight: 600;
 }
 
 .btn-primary:hover {
-  background: #00fbb3;
-  box-shadow: 0 0 24px rgba(0, 229, 160, 0.35);
+  background: #8f4333;
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -266,11 +256,11 @@ h2 {
 }
 
 .hero-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.78rem;
-  color: var(--accent);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: none;
   margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
@@ -284,35 +274,24 @@ h2 {
   height: 1px;
   background: var(--accent);
 }
-
-/* Blinking cursor after tag */
-.hero-tag::after {
-  content: '▌';
-  animation: blink 1s step-end infinite;
-  opacity: 1;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
+.hero-tag::after { content: none; }
 
 h1 {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 7vw, 6rem);
-  font-weight: 800;
-  line-height: 1.0;
-  letter-spacing: -0.02em;
+  font-size: clamp(4.5rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   margin-bottom: 1.25rem;
 }
 
 .hero-name { color: var(--text); }
 
 .hero-gradient {
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--accent);
+  display: block;
+  font-style: italic;
+  margin-top: 0.08em;
 }
 
 .hero-desc {
@@ -394,7 +373,7 @@ h1 {
 }
 
 .skill-chip {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.74rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--border);
@@ -408,10 +387,10 @@ h1 {
 }
 
 .skill-chip:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(0, 229, 160, 0.04);
-  transform: translateX(3px);
+  border-color: var(--border2);
+  color: var(--text);
+  background: transparent;
+  transform: none;
 }
 
 .skill-dot {
@@ -441,7 +420,7 @@ h1 {
 .project-card {
   background: var(--bg2);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 2px;
   padding: 1.75rem;
   transition: all var(--transition);
   position: relative;
@@ -449,19 +428,13 @@ h1 {
 }
 
 .project-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  opacity: 0;
-  transition: opacity var(--transition);
+  content: none;
 }
 
 .project-card:hover {
   border-color: var(--border2);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  transform: none;
+  box-shadow: none;
 }
 
 .project-card:hover::before { opacity: 1; }
@@ -484,8 +457,8 @@ h1 {
 
 .project-title {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.55rem;
+  font-weight: 400;
   margin-bottom: 0.7rem;
   color: var(--text);
 }
@@ -506,11 +479,11 @@ h1 {
 }
 
 .tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.64rem;
   padding: 0.2rem 0.6rem;
-  background: rgba(0, 229, 160, 0.05);
-  border: 1px solid rgba(0, 229, 160, 0.18);
+  background: transparent;
+  border: 1px solid var(--border);
   border-radius: 2px;
   color: var(--accent);
   letter-spacing: 0.05em;
@@ -584,7 +557,7 @@ h1 {
 
 .timeline-item:hover .timeline-dot {
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(0, 229, 160, 0.5);
+  box-shadow: none;
 }
 
 .timeline-period {
@@ -597,13 +570,13 @@ h1 {
 
 .timeline-role {
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 400;
   margin-bottom: 0.2rem;
 }
 
 .timeline-company {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.78rem;
   color: var(--accent);
   margin-bottom: 0.75rem;
@@ -677,8 +650,8 @@ footer span {
    ============================================================ */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .reveal.visible {
@@ -696,7 +669,7 @@ footer span {
    SELECTION
    ============================================================ */
 ::selection {
-  background: rgba(0, 229, 160, 0.25);
+  background: rgba(164, 79, 61, 0.18);
   color: var(--text);
 }
 
